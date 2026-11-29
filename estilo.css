@@ -677,7 +677,7 @@
    enquanto cabem; duas quando o nome do benefício começa a quebrar em três linhas;
    uma no celular. O destaque é borda verde e selo, sem sombra nova nem cor nova. */
 .planos-band{padding-top:6.4rem}
-.planos-grade{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;align-items:stretch}
+.planos-grade{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;align-items:stretch}
 .plano{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:2.8rem 2.4rem}
 .plano-destaque{border-color:var(--green);box-shadow:0 0 0 .3rem var(--anel)}
 .plano-selo{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);background:var(--green);color:var(--on-green);font-size:1.25rem;font-weight:700;padding:.5rem 1.2rem;border-radius:10rem;white-space:nowrap}
@@ -700,8 +700,8 @@
 .planos-garantia{color:var(--muted);font-size:1.45rem;max-width:64ch;margin:2.8rem 0 0;text-wrap:pretty}
 .planos-ja{max-width:76rem;margin-left:auto;margin-right:auto}
 .faq .ans a{color:var(--green-text);text-decoration:underline;text-underline-offset:.2em}
-@media (max-width:1060px){.planos-grade{grid-template-columns:repeat(2,1fr);gap:2.8rem 2rem}}
-@media (max-width:600px){.planos-grade{grid-template-columns:1fr}.plano-dia{min-height:0}}
+/* Três cartões (plano 046 do app): no tablet, dois lado a lado deixavam o Equipe sozinho embaixo. */
+@media (max-width:860px){.planos-grade{grid-template-columns:1fr;gap:2.8rem}.plano-dia{min-height:0}}
 
 /* AVISO DE COOKIES (rastreio.js). Fixo no pé, fora do caminho do conteúdo. Recusar e Aceitar
    têm o mesmo tamanho: recusar tem de ser tão fácil quanto aceitar (orientação da ANPD). */

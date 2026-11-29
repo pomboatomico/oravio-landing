@@ -3,14 +3,14 @@
 > Oravio é um aplicativo brasileiro de orçamentos para prestadores de serviço e autônomos. A pessoa conta o pedido do jeito que o cliente pediu (falando, escrevendo ou por foto de uma anotação), e o Oravio monta na hora um orçamento profissional em PDF, com os preços da tabela dela, pronto para enviar pelo WhatsApp.
 
 - Para quem: oficinas, clínicas, salões, assistências técnicas, locadoras e autônomos que fazem orçamento no balcão ou na rua, muitas vezes com uma mão só.
-- Ordem de serviço (planos pagos): quando o cliente aceita, ou quando ele já deixa o aparelho, o Oravio abre uma ordem de serviço com número próprio e acompanha o trabalho até a entrega (em serviço, pronto, entregue), com fotos de entrada, assinatura de retirada, garantia e um link para o cliente acompanhar. Nos planos Profissional e Equipe, imprime o PDF da ordem, etiquetas com QR, a folha do fechamento do dia e comandas em branco para preencher à caneta.
+- Ordem de serviço (planos pagos): quando o cliente aceita, ou quando ele já deixa o aparelho, o Oravio abre uma ordem de serviço com número próprio e acompanha o trabalho até a entrega (em serviço, pronto, entregue), com fotos de entrada, assinatura de retirada, garantia e um link para o cliente acompanhar. Nos planos pagos, imprime o PDF da ordem, etiquetas com QR, a folha do fechamento do dia e comandas em branco para preencher à caneta.
 - Calculadora de preço (todos os planos, inclusive o Grátis): a partir do custo do produto ou do material e tempo do serviço, dos gastos do mês, impostos, taxas e da margem desejada, o Oravio sugere o preço de venda, mostra o desconto máximo sem prejuízo e quanto a pessoa já cobrou pelo item nos últimos 12 meses. Os custos nunca aparecem para o cliente.
 - País e idioma: Brasil, português; valores em reais (R$) e pagamento por PIX.
 - Onde funciona: no navegador do celular e do computador; pode ser instalado na tela inicial como aplicativo.
 - Sem internet: o app abre, mostra os dados e salva orçamentos; eles são enviados sozinhos quando a conexão volta. Transformar voz ou foto em orçamento precisa de internet.
 - Instagram oficial: https://www.instagram.com/oravio.app
-- Dá para usar sem pagar: o plano Grátis não tem prazo. Toda conta nova começa com 7 dias do plano Profissional liberado (1 pessoa), sem cartão de crédito; depois passa sozinha para o Grátis, sem cobrança e sem apagar nada. As vagas do Equipe abrem ao assinar.
-- Planos (mensal, semestral com 10% de desconto ou anual com 2 meses grátis; no cartão, que renova sozinho, ou no PIX, que paga o período; sem fidelidade): Grátis (R$ 0, orçamentos montados à mão sem limite, sem IA e sem o link para o cliente aceitar; o PDF leva um selo discreto "Feito no Oravio"), Essencial (R$ 29,90/mês), Profissional (R$ 49,90/mês) e Equipe (R$ 119,90/mês, até 3 pessoas); no anual, R$ 299,00, R$ 499,00 e R$ 1.199,00 por ano, os pagos com 120, 300 e 1.000 orçamentos com IA por mês. Só nos pagos: orçamento por voz, texto e foto, link para o cliente ver e aceitar, PDF sem o selo, aviso no celular quando o cliente abre e sugestões de itens que costumam ir junto. Só no Profissional e no Equipe: lista de clientes para chamar de volta e renovar o prazo do orçamento vencido.
+- Dá para usar sem pagar: o plano Grátis não tem prazo. Toda conta nova começa com 7 dias grátis, com tudo liberado (1 pessoa), sem cartão de crédito; depois passa sozinha para o Grátis, sem cobrança e sem apagar nada. As vagas do Equipe abrem ao assinar.
+- Planos (mensal, semestral com 10% de desconto ou anual com 2 meses grátis; no cartão, que renova sozinho, ou no PIX, que paga o período; sem fidelidade): Grátis (R$ 0, orçamentos montados à mão sem limite, sem IA e sem o link para o cliente aceitar; o PDF leva um selo discreto "Feito no Oravio"), Oravio Pro (R$ 34,90/mês, tudo liberado, 1 pessoa, 300 orçamentos com IA e 60 leituras de foto por mês, catálogo sem limite) e Oravio Equipe (R$ 59,90/mês, os mesmos recursos para até 3 pessoas, 900 orçamentos com IA e 180 leituras de foto por mês); no anual, R$ 349,00 e R$ 599,00 por ano. Mais de 3 pessoas: falar com a equipe do Oravio. Só nos pagos: orçamento por voz, texto e foto, link para o cliente ver e aceitar, PDF sem o selo, aviso no celular quando o cliente abre e sugestões de itens que costumam ir junto. Também nos pagos: ordem de serviço, lista de clientes para chamar de volta e renovar o prazo do orçamento vencido.
 
 ## Como funciona
 
@@ -22,7 +22,7 @@
 
 - [Página inicial](https://oravio.com.br/): o que é o Oravio e como funciona
 - [Ordem de serviço](https://oravio.com.br/ordem-de-servico.html): como funciona a ordem de serviço, o que o cliente vê no link e em quais planos tem
-- [Planos e preços](https://oravio.com.br/planos.html): os quatro planos, limites e perguntas sobre cobrança
+- [Planos e preços](https://oravio.com.br/planos.html): os três planos (Grátis, Oravio Pro e Oravio Equipe), limites e perguntas sobre cobrança
 - [Ajuda](https://oravio.com.br/ajuda.html): dúvidas de uso
 - [Criar conta](https://app.oravio.com.br/cadastro): grátis, sem cartão
 - [Entrar](https://app.oravio.com.br/login): acesso para quem já tem conta

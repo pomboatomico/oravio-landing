@@ -10,9 +10,9 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b100e" media="(prefers-color-scheme: dark)">
-<meta name="description" content="Planos do Oravio: Grátis, Essencial (R$ 29,90/mês), Profissional (R$ 49,90/mês) e Equipe (R$ 119,90/mês). Também semestral e anual, no cartão ou no PIX. Teste grátis por 7 dias, sem cartão e sem fidelidade.">
+<meta name="description" content="Planos do Oravio: Grátis (R$ 0), Oravio Pro (R$ 34,90/mês, tudo liberado) e Oravio Equipe (R$ 59,90/mês, até 3 pessoas). Também semestral e anual, no cartão ou no PIX. 7 dias grátis com tudo liberado, sem cartão e sem fidelidade.">
 <meta property="og:title" content="Planos e preços — Oravio">
-<meta property="og:description" content="Grátis, Essencial, Profissional e Equipe. Teste grátis por 7 dias, sem cartão e sem fidelidade.">
+<meta property="og:description" content="Grátis, Oravio Pro (R$ 34,90/mês) e Oravio Equipe (R$ 59,90/mês). 7 dias grátis com tudo liberado, sem cartão e sem fidelidade.">
 <meta property="og:url" content="https://oravio.com.br/planos.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
@@ -39,9 +39,8 @@
   "url": "https://app.oravio.com.br/",
   "offers": [
     { "@type": "Offer", "name": "Grátis", "price": "0", "priceCurrency": "BRL", "url": "https://oravio.com.br/planos.html" },
-    { "@type": "Offer", "name": "Essencial", "price": "29.90", "priceCurrency": "BRL", "url": "https://oravio.com.br/planos.html" },
-    { "@type": "Offer", "name": "Profissional", "price": "49.90", "priceCurrency": "BRL", "url": "https://oravio.com.br/planos.html" },
-    { "@type": "Offer", "name": "Equipe", "price": "119.90", "priceCurrency": "BRL", "url": "https://oravio.com.br/planos.html" }
+    { "@type": "Offer", "name": "Oravio Pro", "price": "34.90", "priceCurrency": "BRL", "url": "https://oravio.com.br/planos.html" },
+    { "@type": "Offer", "name": "Oravio Equipe", "price": "59.90", "priceCurrency": "BRL", "url": "https://oravio.com.br/planos.html" }
   ]
 }
 </script>
@@ -124,7 +123,7 @@
 <section class="page-top">
   <div class="wrap">
     <h1>Planos e preços</h1>
-    <p>Toda conta começa com 7 dias do Profissional, sem cartão. Depois, você escolhe um plano ou continua no Grátis. Nada é apagado.</p>
+    <p>Toda conta começa com 7 dias grátis, com tudo liberado, sem cartão. Depois, você escolhe um plano ou continua no Grátis. Nada é apagado.</p>
   </div>
 </section>
 
@@ -153,32 +152,15 @@
         <a data-track="cta-signup" href="https://app.oravio.com.br/cadastro" class="btn btn-ghost plano-btn">Criar conta grátis</a>
       </article>
 
-      <article class="plano">
-        <h2 class="plano-nome">Essencial</h2>
-        <p class="plano-para">Para começar a orçar falando</p>
-        <p class="plano-preco"><span class="moeda">R$</span> 29,90<span class="mes">/mês</span></p>
-        <p class="plano-dia">Menos de R$ 1 por dia</p>
-        <p class="plano-ciclos">ou R$ 24,92/mês no anual (R$ 299,00 por ano)</p>
-        <ul class="plano-lista">
-          <li>120 orçamentos com IA por mês</li>
-          <li>20 leituras de print por mês</li>
-          <li>Catálogo com até 300 itens</li>
-          <li>Ordem de serviço com fotos e assinatura</li>
-        </ul>
-        <!-- Todo "Começar grátis" leva ao MESMO teste, de 7 dias do Profissional (oravio: docs/planos/006,
-             regra 1). Sem esta nota, quem toca aqui espera testar o Essencial, e no fim do teste cai
-             no Grátis, não no Essencial. Mesmo lugar da nota do Equipe, acima do botão. -->
-        <p class="plano-nota">O teste é do Profissional, por 7 dias. Depois, você assina o Essencial.</p>
-        <a data-track="cta-signup" href="https://app.oravio.com.br/cadastro" class="btn btn-ghost plano-btn">Começar grátis</a>
-      </article>
-
+      <!-- Plano 046 do app (28/11/2026): um plano pago com tudo liberado (Pro) e a versão dele para
+           equipe. O Essencial saiu da vitrine. Os ids no app continuam `profissional` e `equipe`. -->
       <article class="plano plano-destaque">
         <span class="plano-selo">Recomendado</span>
-        <h2 class="plano-nome">Profissional</h2>
-        <p class="plano-para">Para quem orça todo dia</p>
-        <p class="plano-preco"><span class="moeda">R$</span> 49,90<span class="mes">/mês</span></p>
-        <p class="plano-dia">Menos de R$ 1,70 por dia</p>
-        <p class="plano-ciclos">ou R$ 41,58/mês no anual (R$ 499,00 por ano)</p>
+        <h2 class="plano-nome">Oravio Pro</h2>
+        <p class="plano-para">Tudo liberado, para uma pessoa</p>
+        <p class="plano-preco"><span class="moeda">R$</span> 34,90<span class="mes">/mês</span></p>
+        <p class="plano-dia">Menos de R$ 1,20 por dia</p>
+        <p class="plano-ciclos">ou R$ 29,08/mês no anual (R$ 349,00 por ano)</p>
         <ul class="plano-lista">
           <li>300 orçamentos com IA por mês</li>
           <li>60 leituras de print por mês</li>
@@ -191,14 +173,14 @@
       </article>
 
       <article class="plano">
-        <h2 class="plano-nome">Equipe</h2>
-        <p class="plano-para">Para orçar em equipe</p>
-        <p class="plano-preco"><span class="moeda">R$</span> 119,90<span class="mes">/mês</span></p>
-        <p class="plano-dia">3 pessoas por R$ 39,97 cada</p>
-        <p class="plano-ciclos">ou R$ 99,92/mês no anual (R$ 1.199,00 por ano)</p>
+        <h2 class="plano-nome">Oravio Equipe</h2>
+        <p class="plano-para">Tudo do Pro, para até 3 pessoas</p>
+        <p class="plano-preco"><span class="moeda">R$</span> 59,90<span class="mes">/mês</span></p>
+        <p class="plano-dia">3 pessoas por R$ 19,97 cada</p>
+        <p class="plano-ciclos">ou R$ 49,92/mês no anual (R$ 599,00 por ano)</p>
         <ul class="plano-lista">
-          <li>1.000 orçamentos com IA por mês, divididos entre todos</li>
-          <li>150 leituras de print por mês, divididas entre todos</li>
+          <li>900 orçamentos com IA por mês, divididos entre todos</li>
+          <li>180 leituras de print por mês, divididas entre todos</li>
           <li>Catálogo sem limite</li>
           <li>Até 3 pessoas na mesma conta</li>
           <li>Lista de clientes para chamar de volta</li>
@@ -209,7 +191,7 @@
              (oravio: plano_efetivo, migração 51). Sem esta nota, quem quer testar com a equipe
              descobre ao convidar o primeiro colega. As outras vagas abrem ao assinar o Equipe.
              Fica ACIMA do botão para os quatro botões seguirem alinhados no computador. -->
-        <p class="plano-nota">O teste grátis é para 1 pessoa. As outras 2 entram quando você assina.</p>
+        <p class="plano-nota">O teste grátis é para 1 pessoa. As outras 2 entram quando você assina. Mais de 3 pessoas? Fale com a gente.</p>
         <a data-track="cta-signup" href="https://app.oravio.com.br/cadastro" class="btn btn-ghost plano-btn">Começar grátis</a>
       </article>
     </div>
