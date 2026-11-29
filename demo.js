@@ -72,6 +72,7 @@
       atual = ramo;
       var ex = EXEMPLOS[ramo];
       ramos.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-ramo') === ramo)); });
+      demo.dispatchEvent(new CustomEvent('ramo', { detail: ramo })); // o aparelho gira para a pose do ramo
       demo.classList.remove('montando', 'pronto');
       balao.textContent = ex.balao;
       nomes.forEach(function (el) { el.textContent = ex.cliente; });
@@ -190,17 +191,81 @@
   }
 })();
 
-// O ENCAIXE DA TELA NO APARELHO 3D (29/11/2026). A posição da tela sobre o vidro da foto é CSS
-// (--tela-x/--tela-y, em %); aqui só a escala: o conteúdo da tela é medido em rem e a foto cresce
-// com a largura da coluna, então a tela é reduzida ou ampliada até ocupar a largura do vidro
-// (--tela-l, a fração da foto que o vidro ocupa). Sem isto vale o --k do CSS.
+// O APARELHO 3D E O GIRO ENTRE OS RAMOS (29/11/2026). Cada ramo tem uma pose: Eletricista virado para
+// um lado, Salão (o do meio) de frente e Oficina para o outro. Trocar de ramo GIRA o aparelho, e a tela,
+// que é HTML de verdade (dá para tocar), gira junto:
+// - o corpo vem de demo-giro-<tema>.webp: 17 quadros do modelo 3D lado a lado, de s = -1 (Eletricista)
+//   a s = +1 (Oficina), pedidos depois do "load". Entre dois quadros, o seguinte entra por cima com a
+//   fração que falta, e o giro não salta;
+// - a tela é levada ao vidro de cada quadro por uma homografia (matrix3d) calculada dos 4 cantos do
+//   vidro, medidos no render (CANTOS, em px do quadro de 470 x 880). Entre dois quadros, os cantos são
+//   interpolados junto com a imagem.
+// Gerador: oravio scripts/landing/heroi3d (video.mjs --grupo giro e giro.py). Sem JavaScript fica a
+// foto de frente com a tela posicionada pelo CSS. Com "reduzir movimento" a pose troca sem girar.
 (function () {
-  var cel = document.querySelector(".celular"), tela = cel && cel.querySelector(".tela");
-  if (!cel || !tela || !window.ResizeObserver) return;
-  function encaixar() {
-    var fracao = parseFloat(getComputedStyle(cel).getPropertyValue("--tela-l")) / 100;
-    tela.style.setProperty("--k", (cel.clientWidth * fracao / tela.offsetWidth).toFixed(4));
+  var cel = document.querySelector(".celular"), tela = cel && cel.querySelector(".tela"), demo = document.getElementById("demo");
+  if (!cel || !tela || !demo || !window.ResizeObserver) return;
+  var CANTOS = [[[67.7,73.3],[397.6,53.8],[397.6,826.1],[67.7,806.7]],[[66.3,72.2],[399.0,54.8],[399.0,824.8],[66.3,807.9]],[[65.5,71.2],[399.1,55.5],[399.1,823.1],[65.5,809.2]],[[64.6,70.0],[398.5,56.2],[398.5,821.3],[64.6,810.5]],[[63.3,68.8],[397.9,57.0],[397.9,819.6],[63.3,811.6]],[[61.6,67.3],[397.9,57.9],[397.9,818.0],[61.6,812.6]],[[59.4,65.7],[398.6,59.1],[398.6,816.7],[59.4,813.4]],[[57.0,63.9],[400.0,60.5],[400.0,815.7],[57.0,814.1]],[[54.9,62.1],[402.1,62.1],[402.1,814.8],[54.9,814.8]],[[53.6,60.5],[404.5,63.9],[404.5,814.1],[53.6,815.7]],[[53.5,59.1],[406.6,65.7],[406.6,813.4],[53.5,816.7]],[[54.8,57.9],[408.0,67.3],[408.0,812.6],[54.8,818.0]],[[57.3,57.0],[408.4,68.8],[408.4,811.6],[57.3,819.6]],[[60.9,56.2],[407.8,70.0],[407.8,810.5],[60.9,821.3]],[[65.1,55.5],[406.4,71.2],[406.4,809.2],[65.1,823.1]],[[69.2,54.8],[404.4,72.2],[404.4,807.9],[69.2,824.8]],[[72.4,53.8],[402.3,73.3],[402.3,806.7],[72.4,826.1]]];
+  var POSE = { eletrica: -1, salao: 0, oficina: 1 };
+  var N = CANTOS.length - 1, QW = 470, QH = 880;
+  var calmo = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var escuro = window.matchMedia && matchMedia("(prefers-color-scheme: dark)");
+  var s = 0, alvo = POSE.oficina, folha = null, tela2d = null, anim = 0;
+  cel.classList.add("giro-js");
+
+  // a homografia que leva o retângulo da tela (tw x th) aos 4 cantos q (sup. esq., sup. dir., inf. dir., inf. esq.)
+  function matriz(q, tw, th) {
+    var x0 = q[0][0], y0 = q[0][1], x1 = q[1][0], y1 = q[1][1], x2 = q[2][0], y2 = q[2][1], x3 = q[3][0], y3 = q[3][1];
+    var dx1 = x1 - x2, dx2 = x3 - x2, dx3 = x0 - x1 + x2 - x3, dy1 = y1 - y2, dy2 = y3 - y2, dy3 = y0 - y1 + y2 - y3;
+    var den = dx1 * dy2 - dx2 * dy1, g = (dx3 * dy2 - dx2 * dy3) / den, h = (dx1 * dy3 - dx3 * dy1) / den;
+    var a = x1 - x0 + g * x1, b = x3 - x0 + h * x3, d = y1 - y0 + g * y1, e = y3 - y0 + h * y3;
+    return "matrix3d(" + [a / tw, d / tw, 0, g / tw, b / th, e / th, 0, h / th, 0, 0, 1, 0, x0, y0, 0, 1].join(",") + ")";
   }
-  encaixar();
-  new ResizeObserver(encaixar).observe(cel);
+  function desenhar() {
+    var cw = cel.clientWidth, ch = cel.clientHeight, k = cw / QW;
+    var f = (s + 1) * N / 2, i = Math.min(N - 1, Math.floor(f)), t = f - i;
+    var q = CANTOS[i].map(function (p, j) { var r = CANTOS[i + 1][j]; return [(p[0] + (r[0] - p[0]) * t) * k, (p[1] + (r[1] - p[1]) * t) * (ch / QH)]; });
+    tela.style.transform = matriz(q, tela.offsetWidth, tela.offsetHeight);
+    if (!folha || !tela2d) return;
+    var dpr = Math.min(2, window.devicePixelRatio || 1), c = tela2d.canvas;
+    if (c.width !== Math.round(cw * dpr)) { c.width = Math.round(cw * dpr); c.height = Math.round(ch * dpr); }
+    var fw = folha.width / (N + 1);
+    tela2d.clearRect(0, 0, c.width, c.height);
+    tela2d.globalAlpha = 1; tela2d.drawImage(folha, i * fw, 0, fw, folha.height, 0, 0, c.width, c.height);
+    if (t > 0.01) { tela2d.globalAlpha = t; tela2d.drawImage(folha, (i + 1) * fw, 0, fw, folha.height, 0, 0, c.width, c.height); }
+  }
+  // giro de s até alvo: entra e sai devagar (um objeto com peso), ~420 ms por ramo de distância
+  function girar() {
+    cancelAnimationFrame(anim);
+    if (calmo || !folha) { s = alvo; desenhar(); return; }
+    var de = s, dur = 300 + 210 * Math.abs(alvo - de), t0 = null;
+    tela.style.willChange = "transform";
+    anim = requestAnimationFrame(function quadro(agora) {
+      if (t0 === null) t0 = agora;
+      var x = Math.min(1, (agora - t0) / dur), m = x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+      s = de + (alvo - de) * m; desenhar();
+      if (x < 1) anim = requestAnimationFrame(quadro); else tela.style.willChange = "";
+    });
+  }
+  function carregar() {
+    var img = new Image();
+    img.onload = function () {
+      folha = img;
+      if (!tela2d) { var c = document.createElement("canvas"); c.className = "giro"; c.setAttribute("aria-hidden", "true"); cel.insertBefore(c, cel.firstChild); tela2d = c.getContext("2d"); }
+      cel.classList.add("giro-pronto"); desenhar();
+      // entra de frente e gira para o ramo escolhido quando a demonstração aparece
+      if ("IntersectionObserver" in window) {
+        var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { io.disconnect(); girar(); } }, { threshold: 0.4 });
+        io.observe(cel);
+      } else girar();
+    };
+    img.src = "demo-giro-" + (escuro && escuro.matches ? "escuro" : "claro") + ".webp";
+  }
+  demo.addEventListener("ramo", function (e) { if (e.detail in POSE) { alvo = POSE[e.detail]; if (folha) girar(); } });
+  alvo = POSE[(demo.querySelector("[aria-pressed=\"true\"]") || {}).getAttribute ? demo.querySelector("[aria-pressed=\"true\"]").getAttribute("data-ramo") : "oficina"];
+  if (alvo === undefined) alvo = 1;
+  desenhar();
+  new ResizeObserver(desenhar).observe(cel);
+  if (escuro && escuro.addEventListener) escuro.addEventListener("change", carregar);
+  if (document.readyState === "complete") carregar(); else window.addEventListener("load", carregar);
 })();
