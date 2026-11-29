@@ -205,7 +205,7 @@
 (function () {
   var cel = document.querySelector(".celular"), tela = cel && cel.querySelector(".tela"), demo = document.getElementById("demo");
   if (!cel || !tela || !demo || !window.ResizeObserver) return;
-  var CANTOS = [[[67.7,73.3],[397.6,53.8],[397.6,826.1],[67.7,806.7]],[[66.3,72.2],[399.0,54.8],[399.0,824.8],[66.3,807.9]],[[65.5,71.2],[399.1,55.5],[399.1,823.1],[65.5,809.2]],[[64.6,70.0],[398.5,56.2],[398.5,821.3],[64.6,810.5]],[[63.3,68.8],[397.9,57.0],[397.9,819.6],[63.3,811.6]],[[61.6,67.3],[397.9,57.9],[397.9,818.0],[61.6,812.6]],[[59.4,65.7],[398.6,59.1],[398.6,816.7],[59.4,813.4]],[[57.0,63.9],[400.0,60.5],[400.0,815.7],[57.0,814.1]],[[54.9,62.1],[402.1,62.1],[402.1,814.8],[54.9,814.8]],[[53.6,60.5],[404.5,63.9],[404.5,814.1],[53.6,815.7]],[[53.5,59.1],[406.6,65.7],[406.6,813.4],[53.5,816.7]],[[54.8,57.9],[408.0,67.3],[408.0,812.6],[54.8,818.0]],[[57.3,57.0],[408.4,68.8],[408.4,811.6],[57.3,819.6]],[[60.9,56.2],[407.8,70.0],[407.8,810.5],[60.9,821.3]],[[65.1,55.5],[406.4,71.2],[406.4,809.2],[65.1,823.1]],[[69.2,54.8],[404.4,72.2],[404.4,807.9],[69.2,824.8]],[[72.4,53.8],[402.3,73.3],[402.3,806.7],[72.4,826.1]]];
+  var CANTOS = [[[67.7,73.3],[397.6,53.8],[397.6,826.1],[67.7,806.7]],[[66.0,72.2],[399.9,55.0],[399.9,825.0],[66.0,807.8]],[[64.5,71.0],[402,56.2],[402,823.8],[64.5,809.0]],[[63.4,69.8],[403.8,57.5],[403.8,822.5],[63.4,810.2]],[[62.5,68.6],[405.3,58.7],[405.3,821.3],[62.5,811.4]],[[61.8,67.3],[406.5,59.9],[406.5,820.1],[61.8,812.7]],[[61.4,66.1],[407.5,61.2],[407.5,818.8],[61.4,813.9]],[[61.3,64.9],[408.2,62.4],[408.2,817.6],[61.3,815.1]],[[61.4,63.6],[408.6,63.6],[408.6,816.4],[61.4,816.4]],[[61.8,62.4],[408.7,64.9],[408.7,815.1],[61.8,817.6]],[[62.5,61.2],[408.6,66.1],[408.6,813.9],[62.5,818.8]],[[63.5,59.9],[408.2,67.3],[408.2,812.7],[63.5,820.1]],[[64.7,58.7],[407.6,68.6],[407.6,811.4],[64.7,821.3]],[[66.2,57.5],[406.6,69.8],[406.6,810.2],[66.2,822.5]],[[68,56.2],[405.4,71.0],[405.4,809.0],[68,823.8]],[[70.1,55.0],[404.0,72.2],[404.0,807.8],[70.1,825.0]],[[72.4,53.8],[402.3,73.3],[402.3,806.7],[72.4,826.1]]];
   var POSE = { eletrica: -1, salao: 0, oficina: 1 };
   var N = CANTOS.length - 1, QW = 470, QH = 880;
   var calmo = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -268,4 +268,17 @@
   new ResizeObserver(desenhar).observe(cel);
   if (escuro && escuro.addEventListener) escuro.addEventListener("change", carregar);
   if (document.readyState === "complete") carregar(); else window.addEventListener("load", carregar);
+})();
+
+// A ENTRADA DOS PASSOS (29/11/2026): as quatro telas sobem uma depois da outra quando a seção aparece,
+// uma vez só. Sem IntersectionObserver ou com "reduzir movimento", ficam paradas no lugar desde o início.
+(function () {
+  var passos = document.querySelector(".passos");
+  if (!passos || !("IntersectionObserver" in window)) return;
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  passos.classList.add("anima");
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("visto"); io.unobserve(e.target); } });
+  }, { threshold: 0.3 });
+  passos.querySelectorAll(".passo").forEach(function (p) { io.observe(p); });
 })();

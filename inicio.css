@@ -150,7 +150,7 @@ button{font:inherit;color:inherit}
    --tela-x/--tela-y/--tela-l são os cantos medidos no render (demo-fone.json), em % da foto, e o
    demo.js ("encaixar") só acerta a escala, porque o conteúdo é medido em rem e a foto em %.
    A tela tem a proporção da do modelo (393 x 852) e o raio dele (44 pontos de 393). */
-.celular{--reflexo-1:.05;--reflexo-2:.08;--tela-x:11.689%;--tela-y:7.060%;--tela-l:73.872%;position:relative;width:min(calc(100% + 4rem),44rem);aspect-ratio:470/880;margin:0 0 0 50%;translate:-50% 0;background:url(demo-fone-claro.webp) center/100% 100% no-repeat}
+.celular{--reflexo-1:.05;--reflexo-2:.08;--tela-x:13.064%;--tela-y:7.232%;--tela-l:73.872%;position:relative;width:min(calc(100% + 4rem),44rem);aspect-ratio:470/880;margin:0 0 0 50%;translate:-50% 0;background:url(demo-fone-claro.webp) center/100% 100% no-repeat}
 /* no escuro o mesmo reflexo pesava sobre a folha: lá ele é a metade */
 @media (prefers-color-scheme:dark){.celular{--reflexo-1:.018;--reflexo-2:.03;background-image:url(demo-fone-escuro.webp)}}
 @media (min-width:960px){.celular{width:40rem}}
@@ -254,6 +254,13 @@ html:not(.js) .fim{display:block}
 /* O <picture> some do layout: senão a altura da caixa não chega à imagem e ela vaza por cima. */
 .passo-tela picture{display:contents}
 .passo-tela img{height:100%;width:auto;max-width:100%;object-fit:contain}
+/* A entrada dos passos (29/11/2026): quando a seção aparece, as telas sobem uma depois da outra, na ordem
+   da leitura. Só com JavaScript (demo.js põe .anima na lista e .visto em cada passo que aparece; observar a lista inteira deixava o 1º passo sumido no celular, onde ela é longa) e sem "reduzir movimento". */
+.passos.anima .passo-tela img{opacity:0;translate:0 3.2rem;transition:opacity .5s var(--entra),translate .7s var(--entra)}
+.passos.anima .passo.visto .passo-tela img{opacity:1;translate:0 0}
+.passos.anima .passo:nth-child(2) .passo-tela img{transition-delay:.1s}
+.passos.anima .passo:nth-child(3) .passo-tela img{transition-delay:.2s}
+.passos.anima .passo:nth-child(4) .passo-tela img{transition-delay:.3s}
 /* No celular, tela ao lado do texto: quatro passos empilhados com tela cheia davam quatro rolagens. */
 @media (max-width:760px){
   .passos{gap:3.2rem}
