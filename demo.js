@@ -189,3 +189,18 @@
     atualizar();
   }
 })();
+
+// O ENCAIXE DA TELA NO APARELHO 3D (29/11/2026). A posição da tela sobre o vidro da foto é CSS
+// (--tela-x/--tela-y, em %); aqui só a escala: o conteúdo da tela é medido em rem e a foto cresce
+// com a largura da coluna, então a tela é reduzida ou ampliada até ocupar a largura do vidro
+// (--tela-l, a fração da foto que o vidro ocupa). Sem isto vale o --k do CSS.
+(function () {
+  var cel = document.querySelector(".celular"), tela = cel && cel.querySelector(".tela");
+  if (!cel || !tela || !window.ResizeObserver) return;
+  function encaixar() {
+    var fracao = parseFloat(getComputedStyle(cel).getPropertyValue("--tela-l")) / 100;
+    tela.style.setProperty("--k", (cel.clientWidth * fracao / tela.offsetWidth).toFixed(4));
+  }
+  encaixar();
+  new ResizeObserver(encaixar).observe(cel);
+})();

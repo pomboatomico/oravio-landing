@@ -39,6 +39,12 @@
   --fone-metal:linear-gradient(140deg,#eef3f1 0%,#b4c4bd 24%,#e3ebe7 50%,#9cafa6 76%,#dbe4e0 100%);
   --fone-vidro:#070a09; --fone-camera:#020303; --fone-lente:#1c2622;
   --fone-chao:rgba(19,36,32,.3);
+  /* o material do botão verde (ver .btn-primario): luz de cima, base um tom abaixo, sombra curta */
+  --btn-luz:color-mix(in oklch,var(--green) 86%,#fff); --btn-base:color-mix(in oklch,var(--green) 90%,#0b3d2e);
+  --btn-fio:rgba(255,255,255,.42); --btn-fundo-fio:rgba(6,40,30,.22);
+  --btn-sombra:0 1px 1px rgba(11,61,46,.18),0 .4rem 1rem -.3rem rgba(11,95,70,.35),0 1.2rem 2.4rem -1.2rem rgba(11,95,70,.45);
+  --btn-sombra-alta:0 1px 1px rgba(11,61,46,.18),0 .6rem 1.4rem -.3rem rgba(11,95,70,.38),0 1.8rem 3.2rem -1.4rem rgba(11,95,70,.5);
+  --btn-sombra-baixa:0 1px 1px rgba(11,61,46,.2),0 .2rem .5rem -.2rem rgba(11,95,70,.3);
   --dica-fundo:#132420; --dica-texto:#ffffff;
 }
 @media (prefers-color-scheme:dark){
@@ -51,6 +57,11 @@
     --seg-ativo:#2d3d37;
     --papel-sombra:0 .1rem .2rem rgba(0,0,0,.4),0 1.6rem 4rem -1.6rem rgba(0,0,0,.8);
     --fone-chao:rgba(0,0,0,.8);
+    --btn-luz:color-mix(in oklch,var(--green) 82%,#fff); --btn-base:color-mix(in oklch,var(--green) 78%,#08251c);
+    --btn-fio:rgba(255,255,255,.5); --btn-fundo-fio:rgba(0,0,0,.28);
+    --btn-sombra:0 1px 1px rgba(0,0,0,.4),0 .4rem 1rem -.3rem rgba(0,0,0,.55),0 1.2rem 2.6rem -1.2rem rgba(45,224,172,.28);
+    --btn-sombra-alta:0 1px 1px rgba(0,0,0,.4),0 .6rem 1.4rem -.3rem rgba(0,0,0,.6),0 1.8rem 3.4rem -1.4rem rgba(45,224,172,.34);
+    --btn-sombra-baixa:0 1px 1px rgba(0,0,0,.45),0 .2rem .5rem -.2rem rgba(0,0,0,.5);
     --dica-fundo:#eef3f0; --dica-texto:#0b100e;
   }
 }
@@ -74,8 +85,17 @@ button{font:inherit;color:inherit}
 /* ---------- Botões ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.8rem;min-height:5.2rem;padding:0 2.6rem;border-radius:1.2rem;border:1px solid transparent;font-weight:700;font-size:1.6rem;line-height:1.2;text-decoration:none;cursor:pointer;transition-property:scale,background-color,border-color;transition-duration:.15s;transition-timing-function:ease-out}
 .btn:active{scale:.96}
-.btn-primario{background:var(--green);color:var(--on-green)}
-.btn-primario:hover{background:color-mix(in oklch,var(--green) 88%,var(--text))}
+/* O BOTÃO VERDE TEM MATERIAL (29/11/2026). Chapado, ao lado do aparelho 3D, parecia adesivo.
+   Agora tem a luz do aparelho: vem de cima (topo um tom mais claro e um fio de luz na borda), a
+   base fica um tom abaixo e ele projeta uma sombra curta no chão. Sem brilho em volta e sem faixa
+   correndo (o "aspecto de IA" que a v5.1 tirou). No mouse ele sobe 1px e a sombra cresce; no
+   toque afunda (0,96) e a sombra encolhe. Vale também para o microfone da demonstração. */
+.btn-primario,.btn-mic{color:var(--on-green);background:linear-gradient(180deg,var(--btn-luz),var(--btn-base));box-shadow:inset 0 1px 0 var(--btn-fio),inset 0 -1px 0 var(--btn-fundo-fio),var(--btn-sombra);transition-property:scale,translate,box-shadow,filter;transition-duration:.15s;transition-timing-function:ease-out}
+.btn-primario:active,.btn-mic:active{filter:brightness(.97);box-shadow:inset 0 1px 0 var(--btn-fio),inset 0 -1px 0 var(--btn-fundo-fio),var(--btn-sombra-baixa)}
+@media (hover:hover){
+  .btn-primario:hover,.btn-mic:hover{filter:brightness(1.04);translate:0 -1px;box-shadow:inset 0 1px 0 var(--btn-fio),inset 0 -1px 0 var(--btn-fundo-fio),var(--btn-sombra-alta)}
+  .btn-primario:hover:active,.btn-mic:hover:active{translate:none;filter:brightness(.97);box-shadow:inset 0 1px 0 var(--btn-fio),inset 0 -1px 0 var(--btn-fundo-fio),var(--btn-sombra-baixa)}
+}
 .btn-contorno{background:transparent;border-color:var(--line);color:var(--text);font-weight:600}
 .btn-contorno:hover{border-color:var(--text)}
 .btn-largo{width:100%}
@@ -122,15 +142,25 @@ button{font:inherit;color:inherit}
 .ramo:active{scale:.96}
 .ramo[aria-pressed="true"]{background:var(--seg-ativo);color:var(--text);box-shadow:0 .1rem .3rem rgba(19,36,32,.12)}
 
-/* O CELULAR, de frente (dá para tocar), no material do aparelho 3D dos passos. No celular de
-   quem visita o vidro é fino, para a tela não perder largura; no computador, o aparelho
-   inteiro. Raios CONCÊNTRICOS: o de fora é o da tela + o vidro + o aro. */
-.celular{--aro:.25rem;--vidro:.6rem;--canto-tela:3.2rem;position:relative;margin-top:2rem;padding:var(--vidro);border:var(--aro) solid transparent;border-radius:calc(var(--canto-tela) + var(--vidro) + var(--aro));background:linear-gradient(var(--fone-vidro),var(--fone-vidro)) padding-box,var(--fone-metal) border-box}
-@media (min-width:960px){.celular{--aro:.35rem;--vidro:1rem}}
-.celular::after{content:"";position:absolute;z-index:-1;left:12%;right:12%;bottom:-2rem;height:3rem;border-radius:50%;background:radial-gradient(closest-side,var(--fone-chao),transparent);filter:blur(.8rem)}
-/* A altura mínima já guarda o pedido de quatro linhas: o campo cresce para cima, no vão entre a
-   folha e ele, e o aparelho não estica enquanto o pedido aparece. */
-.tela{position:relative;display:flex;flex-direction:column;min-height:64rem;border-radius:var(--canto-tela);background:var(--surface);overflow:hidden}
+/* O CELULAR É O APARELHO 3D DOS VÍDEOS (desde 29/11/2026). Era um aro de CSS, fino e sem
+   espessura ("sem vida", disse o dono). Agora o corpo é uma foto do modelo three.js
+   (oravio: scripts/landing/heroi3d/video.mjs, `passo --grupo moldura`), de frente e com a lente
+   deslocada: a lateral, os botões e a base aparecem, e a tela continua um retângulo reto, igual à
+   dos passos. A tela daqui é HTML de verdade (dá para tocar) e senta sobre o vidro da foto:
+   --tela-x/--tela-y/--tela-l são os cantos medidos no render (demo-fone.json), em % da foto, e o
+   demo.js ("encaixar") só acerta a escala, porque o conteúdo é medido em rem e a foto em %.
+   A tela tem a proporção da do modelo (393 x 852) e o raio dele (44 pontos de 393). */
+.celular{--reflexo-1:.05;--reflexo-2:.08;--tela-x:11.689%;--tela-y:7.060%;--tela-l:73.872%;position:relative;width:min(calc(100% + 4rem),44rem);aspect-ratio:470/880;margin:0 0 0 50%;translate:-50% 0;background:url(demo-fone-claro.webp) center/100% 100% no-repeat}
+/* no escuro o mesmo reflexo pesava sobre a folha: lá ele é a metade */
+@media (prefers-color-scheme:dark){.celular{--reflexo-1:.018;--reflexo-2:.03;background-image:url(demo-fone-escuro.webp)}}
+@media (min-width:960px){.celular{width:40rem}}
+.celular::after{content:"";position:absolute;z-index:-1;left:16%;right:16%;bottom:2.5%;height:3rem;border-radius:50%;background:radial-gradient(closest-side,var(--fone-chao),transparent);filter:blur(.8rem)}
+/* A altura (o mesmo 393 x 852 do modelo) já guarda o pedido de quatro linhas: o campo cresce para
+   cima, no vão entre a folha e ele, e o aparelho não estica enquanto o pedido aparece. Sem
+   JavaScript a escala fica no valor de um celular comum (--k). */
+.tela{position:absolute;left:var(--tela-x);top:var(--tela-y);display:flex;flex-direction:column;width:32rem;height:69.37rem;border-radius:3.62rem;background:var(--surface);overflow:hidden;transform-origin:0 0;scale:var(--k,.94)}
+/* o reflexo do vidro: uma faixa fina e macia (larga, parece sujeira) */
+.tela::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;border-radius:inherit;background:linear-gradient(112deg,transparent 52%,rgba(255,255,255,var(--reflexo-1)) 58%,rgba(255,255,255,var(--reflexo-2)) 60%,transparent 66%)}
 .tela::before{content:"";position:absolute;top:1.15rem;left:50%;width:1.1rem;height:1.1rem;margin-left:-.55rem;border-radius:50%;background:var(--fone-camera);box-shadow:inset 0 0 0 .2rem var(--fone-lente)}
 .tela-status{display:flex;justify-content:space-between;align-items:center;padding:.9rem 2.2rem .2rem 2.6rem;font-size:1.25rem;font-weight:600;font-variant-numeric:tabular-nums}
 .tela-status svg{width:5.2rem;height:1.2rem}
@@ -169,8 +199,7 @@ button{font:inherit;color:inherit}
 .campo{position:relative;display:flex;align-items:flex-end;gap:.8rem;margin:auto .8rem 0;padding:.6rem .6rem .6rem 1.4rem;background:var(--superficie);border:1px solid var(--line);border-radius:2.8rem}
 .frase{flex:1;min-width:0;align-self:center;padding:.4rem 0;font-size:1.35rem;line-height:1.45}
 .frase-texto:empty::before{content:"Descreva o orçamento…";color:var(--muted)}
-.btn-mic{flex:none;display:grid;place-items:center;width:4.4rem;height:4.4rem;border-radius:50%;border:0;background:var(--green);color:var(--on-green);cursor:pointer;transition-property:scale,background-color;transition-duration:.15s;transition-timing-function:ease-out}
-.btn-mic:hover{background:color-mix(in oklch,var(--green) 88%,var(--text))}
+.btn-mic{flex:none;display:grid;place-items:center;width:4.4rem;height:4.4rem;border-radius:50%;border:0;cursor:pointer}
 .btn-mic:active{scale:.96}
 .btn-mic:disabled{cursor:default}
 .btn:disabled{opacity:.5;cursor:default}
@@ -308,4 +337,5 @@ html:not(.js) .fim{display:block}
   .demo.pronto .fim,.js .demo.vivo .dica{animation:none}
   .barra{transition:none}
   .btn:active,.ramo:active,.btn-mic:active{scale:1}
+  .btn-primario:hover,.btn-mic:hover{translate:none}
 }
