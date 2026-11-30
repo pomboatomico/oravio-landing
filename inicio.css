@@ -321,10 +321,9 @@ html:not(.js) .fim{display:block}
 @media (max-width:760px){.rodape{padding-bottom:calc(10rem + env(safe-area-inset-bottom))}}
 
 /* ---------- Página da ordem de serviço (ordem-de-servico.html) ----------
-   Telas reais do app, sem aparelho desenhado em volta: recorte da própria tela, com cantos
-   arredondados e uma linha, para não destoar do papel da página. */
+   Telas reais do app no mesmo aparelho 3D dos passos da home (30/11/2026): a imagem já vem com o
+   aparelho e o fundo transparente, então aqui só se manda a altura. */
 .heroi-tela{display:flex;justify-content:center}
-.tela-os{border-radius:2.4rem;border:1px solid var(--line)}
 .heroi-tela .tela-os{height:44rem;width:auto;max-width:100%}
 @media (min-width:960px){.heroi-tela .tela-os{height:56rem}}
 /* Passos só de texto: sem a coluna da tela que o .passo reserva no celular. */

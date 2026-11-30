@@ -47,7 +47,8 @@
   <!-- A SEGUNDA PORTA (plano 033, seção D, caminho B): a home vende o orçamento; esta página é
        de quem procura ordem de serviço (assistência técnica, oficina). Mesmo exemplo da home:
        o orçamento #0142 da Carla, aceito, virando OS. Telas do app com dados fictícios
-       (oravio: scripts/landing/captura-os.mjs, mock com OS=1). Os planos repetem a planos.html
+       (oravio: scripts/landing/captura-os.mjs, mock com OS=1),
+       no mesmo aparelho 3D dos passos da home (heroi3d/video.mjs, --grupo os). Os planos repetem a planos.html
        e a vitrine do app (src/components/secao-plano.tsx): mudou lá, muda aqui no mesmo dia. -->
   <section class="heroi">
     <div class="wrap heroi-grade">
@@ -60,7 +61,7 @@
         </div>
       </div>
       <div class="heroi-tela">
-        <picture><source srcset="os-cliente-escuro.webp" media="(prefers-color-scheme: dark)"><img class="tela-os" src="os-cliente-claro.webp" width="600" height="1301" alt="A página que o cliente abre: Ribeiro Auto Center, ordem de serviço do orçamento da Carla Mendes, com a linha do tempo em Em serviço e os itens do serviço"></picture>
+        <picture><source srcset="os-cliente-escuro.webp" media="(prefers-color-scheme: dark)"><img class="tela-os" src="os-cliente-claro.webp" width="705" height="1320" alt="A página que o cliente abre: Ribeiro Auto Center, ordem de serviço do orçamento da Carla Mendes, com a linha do tempo em Em serviço e os itens do serviço"></picture>
       </div>
     </div>
   </section>
@@ -104,11 +105,11 @@
       </div>
       <div class="duas-telas">
         <figure>
-          <div class="passo-tela"><picture><source srcset="os-bancada-escuro.webp" media="(prefers-color-scheme: dark)"><img class="tela-os" src="os-bancada-claro.webp" width="600" height="1301" loading="lazy" alt="Aba Orçamentos na visão Serviços: a bancada com o serviço da Carla Mendes em andamento e os botões Fechar o dia e Etiquetas"></picture></div>
+          <div class="passo-tela"><picture><source srcset="os-bancada-escuro.webp" media="(prefers-color-scheme: dark)"><img class="tela-os" src="os-bancada-claro.webp" width="705" height="1320" loading="lazy" alt="Aba Orçamentos na visão Serviços: a bancada com o serviço da Carla Mendes em andamento e os botões Fechar o dia e Etiquetas"></picture></div>
           <figcaption><strong>A bancada.</strong> Tudo o que está com você, por etapa. “Fechar o dia” lista o que ainda não foi entregue.</figcaption>
         </figure>
         <figure>
-          <div class="passo-tela"><picture><source srcset="os-detalhe-escuro.webp" media="(prefers-color-scheme: dark)"><img class="tela-os" src="os-detalhe-claro.webp" width="600" height="1301" loading="lazy" alt="Ordem de serviço da Carla Mendes por dentro, em serviço, com os botões Marcar como pronto, Enviar OS, PDF da OS e Etiqueta, e o espaço das fotos de entrada"></picture></div>
+          <div class="passo-tela"><picture><source srcset="os-detalhe-escuro.webp" media="(prefers-color-scheme: dark)"><img class="tela-os" src="os-detalhe-claro.webp" width="705" height="1320" loading="lazy" alt="Ordem de serviço da Carla Mendes por dentro, em serviço, com os botões Marcar como pronto, Enviar OS, PDF da OS e Etiqueta, e o espaço das fotos de entrada"></picture></div>
           <figcaption><strong>A ordem por dentro.</strong> Avance a etapa, mande o link, imprima a etiqueta e guarde as fotos de entrada.</figcaption>
         </figure>
       </div>
