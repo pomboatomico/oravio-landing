@@ -47,6 +47,9 @@
     --anel:rgba(24,185,138,.2);
     --grade:rgba(19,36,32,.05);
     --nav-fundo:rgba(251,248,242,.86);
+    /* a mesa de trabalho (post-its), iguais ao inicio.css: papel claro nos dois temas */
+    --tinta:#29386b; --postit-amarelo:#fff0a0; --postit-rosa:#ffd3df; --postit-azul:#d6e9ff;
+    --papel-sombra-mesa:0 .1rem .2rem rgba(60,40,20,.12),0 1.4rem 2.6rem -1.2rem rgba(60,40,20,.38);
     --app-bg:#e9edeb;
     --radius:1.6rem; --radius-lg:2.2rem; --maxw:115rem;
     --shadow:0 4rem 9rem -3rem rgba(19,36,32,.34);
@@ -114,6 +117,8 @@
       --anel:rgba(45,224,172,.12);
       --grade:rgba(120,150,140,.06);
       --nav-fundo:rgba(18,17,14,.82);
+      --tinta:#25325f; --postit-amarelo:#e8da8e; --postit-rosa:#e6c0cb; --postit-azul:#c3d5ea;
+      --papel-sombra-mesa:0 .1rem .2rem rgba(0,0,0,.4),0 1.4rem 2.6rem -1.2rem rgba(0,0,0,.7);
       --app-bg:#0b100e;
       --shadow:0 4rem 9rem -3rem rgba(0,0,0,.75);
       --shadow-sm:0 1.8rem 4rem -1.8rem rgba(0,0,0,.55);
@@ -796,3 +801,54 @@
 /* O exemplo de aceite imita a tela que o cliente vê no app, que não é creme: lá ficam as cores do app. */
 .ex-pagina{--bg:#ffffff;--surface:#f6f8f7;--surface-alt:#f6f8f7;--superficie:#ffffff;--line:#dde4e0;--line-suave:rgba(19,36,32,.08);--text:#132420;--muted:#5f6e66;--green-text:#0b7d5c;--nav-fundo:rgba(255,255,255,.84)}
 @media (prefers-color-scheme:dark){.ex-pagina{--bg:#0b100e;--surface:#1a2420;--surface-alt:#121a16;--superficie:#1e2824;--line:#2d3d37;--line-suave:rgba(45,61,55,.6);--text:#eef3f0;--muted:#9fb0a8;--green-text:#2de0ac;--nav-fundo:rgba(11,16,14,.82)}}
+
+/* A mesa de trabalho nas páginas internas (30/11/2026): os mesmos post-its da home, com uma
+   história por página (planos = contas do mês, ajuda = o sobrinho, artigos = o dia da oficina).
+   Nunca em cima de texto ou botão; no celular, menores e saindo pela beirada da tela.
+   Regras em docs/landing.md, "Mesa de trabalho". */
+@font-face{font-family:'Caveat';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/caveat-latin.woff2) format('woff2')}
+.mesa{overflow-x:clip}
+.mesa > .wrap{position:relative}
+.postit{position:absolute;z-index:0;right:-1.4rem;top:-8.6rem;width:max-content;min-width:13rem;padding:1.4rem 2.4rem 1.2rem 1.4rem;color:var(--tinta);font-family:'Caveat',cursive;font-weight:600;font-size:1.9rem;line-height:1.1;rotate:5deg;box-shadow:var(--papel-sombra-mesa);background-image:linear-gradient(rgba(0,0,0,.05) 0 1.2rem,transparent 1.2rem)}
+.mesa .postit p{margin:0;max-width:none;font-size:inherit;line-height:inherit;color:inherit;white-space:nowrap}
+.postit p:nth-of-type(3){display:none}
+.postit s{text-decoration-thickness:.2rem}
+.postit-amarelo{background-color:var(--postit-amarelo)}
+.postit-rosa{background-color:var(--postit-rosa);rotate:-4deg}
+.postit-azul{background-color:var(--postit-azul);rotate:3deg}
+@media (max-width:1199px){.mesa{padding-top:10rem}}
+@media (min-width:1200px){
+  .postit{top:-1.2rem;right:4rem;min-width:17rem;padding:2rem 2rem 1.8rem;font-size:2.4rem}
+  .postit p:nth-of-type(3){display:block}
+  .page-top.mesa h1{max-width:74rem}
+}
+
+/* Mais objetos da mesa (30/11/2026): clipe e fita presos ao post-it (andam com ele) e um objeto
+   solto por página, ligado à história dela (chave de fenda na OS, conta de luz nos planos,
+   borracha na ajuda, chave de boca e fita crepe nos artigos). No celular, o objeto solto fica à
+   esquerda, na faixa de 10rem acima do título, onde o post-it (à direita) não chega. */
+.clipe{position:absolute;top:-2.2rem;left:2.4rem;width:1.5rem;height:3.8rem;rotate:-8deg;filter:drop-shadow(0 .2rem .2rem rgba(60,40,20,.25))}
+.fita{position:absolute;top:-1.1rem;left:50%;width:7.6rem;height:2.2rem;margin-left:-3.8rem;rotate:-4deg;background:rgba(250,246,232,.62);box-shadow:0 .1rem .3rem rgba(60,40,20,.14)}
+.postit.etiqueta{padding-left:4.6rem}
+.objeto{position:absolute;z-index:0;left:-.4rem;top:-7.6rem;pointer-events:none}
+.chave-fenda{width:15rem;height:1.95rem;rotate:8deg;filter:drop-shadow(0 .5rem .5rem rgba(60,40,20,.28))}
+.chave-boca{width:14rem;height:3.1rem;rotate:-7deg;filter:drop-shadow(0 .5rem .5rem rgba(60,40,20,.28))}
+.borracha{width:7.2rem;height:2.7rem;left:1.6rem;top:-6.6rem;rotate:-12deg;filter:drop-shadow(0 .5rem .5rem rgba(60,40,20,.28))}
+.fita-crepe{left:.8rem;top:-6.8rem;padding:.3rem 1.6rem .2rem;rotate:-4deg;background:#ead9a4;color:#2f2f2f;font-family:'Caveat',cursive;font-weight:600;font-size:2.2rem;line-height:1.2;white-space:nowrap;clip-path:polygon(0 8%,4% 0,8% 12%,100% 0,96% 50%,100% 100%,6% 92%,2% 100%,4% 50%);filter:drop-shadow(0 .3rem .3rem rgba(60,40,20,.25))}
+.recibo{display:none;width:16rem;rotate:-4deg;filter:drop-shadow(0 .9rem 1.1rem rgba(60,40,20,.3))}
+.recibo > div{padding:1.6rem 1.6rem 2.4rem;background:#fffdf6;color:#4b4a45;font-family:ui-monospace,Consolas,"Courier New",monospace;font-size:1.25rem;line-height:1.5;letter-spacing:.04em;-webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - .7rem) no-repeat,conic-gradient(from -45deg at bottom,#000 90deg,#0000 0) bottom/1.4rem .7rem repeat-x;mask:linear-gradient(#000 0 0) top/100% calc(100% - .7rem) no-repeat,conic-gradient(from -45deg at bottom,#000 90deg,#0000 0) bottom/1.4rem .7rem repeat-x}
+.mesa .recibo p{margin:0;max-width:none;font-size:inherit;color:inherit;white-space:nowrap}
+.mesa .recibo .recibo-total{margin-top:.8rem;padding-top:.8rem;border-top:.1rem dashed #b9b4a6;font-weight:700;font-size:1.5rem}
+.recibo::before{content:"";position:absolute;z-index:1;top:-1rem;left:50%;width:7rem;height:2rem;margin-left:-3.5rem;rotate:3deg;background:rgba(250,246,232,.62);box-shadow:0 .1rem .3rem rgba(60,40,20,.14)}
+@media (prefers-color-scheme:dark){.fita,.recibo::before{background:rgba(236,227,208,.5)}}
+@media (min-width:1200px){
+  .clipe{top:-2.6rem;left:3rem;width:1.8rem;height:4.5rem}
+  .chave-fenda{left:auto;right:6rem;top:1.6rem;width:22rem;height:2.86rem;rotate:-12deg}
+  .chave-boca{left:auto;right:6rem;top:16rem;width:20rem;height:4.4rem;rotate:-6deg}
+  .borracha{left:auto;right:30rem;top:2rem;width:9rem;height:3.4rem}
+  .fita-crepe{left:auto;right:8rem;top:15.6rem;font-size:2.6rem}
+  .recibo{display:block;left:auto;right:30rem;top:-2.4rem}
+}
+
+/* Na impressão, a mesa sai do papel: lápis, post-its e objetos são cenário, não conteúdo. */
+@media print{.postit,.objeto,.lapis,.bilhete,.vira{display:none}}
