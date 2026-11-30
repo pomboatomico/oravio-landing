@@ -389,10 +389,11 @@ html:not(.js) .fim{display:block}
 .bilhete s{text-decoration-thickness:.2rem}
 .bilhete-duvida{color:var(--tinta-erro)}
 .vira{position:relative;display:flex;justify-content:center;align-items:center;gap:.4rem;margin:0 0 1.6rem;font-family:'Caveat',cursive;font-weight:600;font-size:2.4rem;color:var(--green-text);white-space:nowrap}
-.vira svg{width:6rem;height:4rem;overflow:visible;transform:rotate(60deg)}
+.vira svg{width:6rem;height:4rem;overflow:visible;transform:rotate(75deg)}
 /* Solto ao lado do aparelho só com folga; entre 960 e 1199 px fica no fluxo, como no celular. */
 @media (min-width:1200px){
   .bilhete{position:absolute;left:-25rem;top:46rem;margin:0;transform:rotate(-6deg)}
-  .vira{position:absolute;left:-15rem;top:66rem;margin:0;transform:rotate(-4deg)}
+  /* a ponta da seta encosta na borda do aparelho na altura do meio da folha do orçamento */
+  .vira{position:absolute;right:calc(100% + .9rem);top:39rem;margin:0;align-items:flex-end}
   .vira svg{transform:none}
 }
