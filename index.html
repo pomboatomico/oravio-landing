@@ -89,7 +89,7 @@
   <section class="heroi">
     <div class="wrap heroi-grade">
       <div class="heroi-texto">
-        <h1>O cliente perguntou quanto fica?<br> Mande o orçamento pronto, na hora.</h1>
+        <h1>O cliente perguntou quanto fica?<br> Mande o orçamento pronto, <span class="grifo">na hora<svg viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 C 25 3, 55 2, 98 5 M 8 10.5 C 35 7, 65 7, 90 8.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span>.</h1>
         <p class="heroi-apoio">Conte o pedido, falando ou escrevendo. O Oravio monta com os seus preços e entrega o PDF pronto para o WhatsApp.</p>
         <div class="heroi-acao" id="heroi-acao">
           <a data-track="cta-signup" href="https://app.oravio.com.br/cadastro" class="btn btn-primario">Criar conta grátis</a>
@@ -103,6 +103,18 @@
            de falar fica no pé, como no app. Fora do aparelho fica só o que é da página: título,
            ramos, convite e nota. O porquê está em docs/landing.md, no repositório do app. -->
       <div class="demo" id="demo" aria-labelledby="demo-titulo">
+        <!-- O bilhete (30/11/2026): o pedido como ele chega hoje, anotado às pressas, e a seta para
+             o orçamento limpo do celular. Enfeite: leitor de tela pula. Por que e regras em
+             docs/landing.md, "Bilhete do herói", no repositório do app. -->
+        <div class="bilhete" aria-hidden="true">
+          <p class="bilhete-titulo">Onix da Carla</p>
+          <p>óleo + filtro ...... 290?</p>
+          <p>pastilha frente <s>340</s> 360??</p>
+          <p>amortecedor — ver preço</p>
+          <p class="bilhete-duvida">total = ??? ligar pra ela</p>
+        </div>
+        <p class="vira" aria-hidden="true"><span>vira isso</span><svg viewBox="0 0 60 40"><path d="M2 30 C 18 6, 38 4, 54 18 M 54 18 l-10 -1 M 54 18 l-2 -10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></p>
+
         <h2 class="demo-titulo" id="demo-titulo">Experimente aqui, sem criar conta</h2>
         <div class="ramos" role="group" aria-label="Negócio do exemplo">
           <button type="button" class="ramo" data-ramo="oficina" aria-pressed="true">Oficina</button>
