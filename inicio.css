@@ -27,6 +27,7 @@
   --bg:#ffffff; --surface:#f6f8f7; --superficie:#ffffff;
   --line:#dde4e0; --line-suave:rgba(19,36,32,.08);
   --green:#18b98a; --green-text:#0b7d5c; --green-fill:#e6f7f1; --on-green:#132420;
+  --faixa:#e8f6f0; --faixa-forte:#18b98a;
   --text:#132420; --muted:#5f6e66;
   --seg-ativo:#ffffff;
   --papel-sombra:0 .1rem .2rem rgba(19,36,32,.06),0 1.2rem 3.2rem -1.2rem rgba(19,36,32,.22);
@@ -53,6 +54,7 @@
     --bg:#0b100e; --surface:#141c19; --superficie:#1e2824;
     --line:#2d3d37; --line-suave:rgba(45,61,55,.6);
     --green:#2de0ac; --green-text:#2de0ac; --green-fill:#0f3629;
+    --faixa:#0d2a21; --faixa-forte:#2de0ac;
     --text:#eef3f0; --muted:#9fb0a8;
     --seg-ativo:#2d3d37;
     --papel-sombra:0 .1rem .2rem rgba(0,0,0,.4),0 1.6rem 4rem -1.6rem rgba(0,0,0,.8);
@@ -241,7 +243,7 @@ html:not(.js) .fim{display:block}
 /* ---------- Seções ---------- */
 .secao{padding:5.6rem 0}
 @media (min-width:960px){.secao{padding:8.8rem 0}}
-.secao-alt{background:var(--surface)}
+.secao-alt{background:var(--faixa)}
 .secao-cabeca{max-width:64rem;margin-bottom:4rem}
 .secao-cabeca h2{font-size:clamp(2.8rem,6.4vw,4.2rem)}
 .secao-cabeca p{margin-top:1.6rem;font-size:1.8rem;color:var(--muted)}
@@ -350,3 +352,13 @@ html:not(.js) .fim{display:block}
   .btn:active,.ramo:active,.btn-mic:active{scale:1}
   .btn-primario:hover,.btn-mic:hover{translate:none}
 }
+
+/* FAIXAS DE COR (30/11/2026, em teste). As seções alternam fundo e faixa verde (claro: branco e
+   verde-menta; escuro: carvão e verde-fundo), e o convite final é a ÚNICA faixa verde cheia, como
+   nas landings de referência: a cor forte é guardada para o último passo. Nela o botão inverte
+   (escuro sobre o verde) para não sumir no fundo da mesma cor. */
+.final{background:var(--faixa-forte);color:var(--on-green)}
+.final p,.final-acoes a.zap{color:color-mix(in oklch,var(--on-green) 82%,transparent)}
+.final-acoes a.zap{text-decoration:underline;text-underline-offset:.3rem}
+.final .btn-primario{background:var(--on-green);color:#fff;box-shadow:0 .4rem 1.2rem -.4rem rgba(6,30,22,.5)}
+.final :focus-visible{outline-color:var(--on-green)}

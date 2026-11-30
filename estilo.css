@@ -40,6 +40,7 @@
     --green:#18b98a; --green-text:#0b7d5c; --brand:#18b98a; --green-fill:#e6f7f1; --on-green:#132420;
     --glow:#9fe3c8;
     --text:#132420; --muted:#5f6e66;
+    --faixa:#e8f6f0; --faixa-forte:#18b98a;
     --amber:#965d00; --amber-lavado:#fdf1de; --amber-borda:rgba(232,147,15,.45);
     --eyebrow-bg:#e6f7f1; --eyebrow-borda:rgba(24,185,138,.38);
     --anel:rgba(24,185,138,.2);
@@ -105,6 +106,7 @@
       --line:#2d3d37; --line-suave:rgba(45,61,55,.6); --line-forte:#3d514a; --trilho:#3d514a;
       --green:#2de0ac; --green-text:#2de0ac; --green-fill:#0f3629;
       --glow:#134335;
+      --faixa:#0d2a21; --faixa-forte:#2de0ac;
       --text:#eef3f0; --muted:#9fb0a8;
       --amber:#f4b24a; --amber-lavado:rgba(244,178,74,.12); --amber-borda:rgba(244,178,74,.35);
       --eyebrow-bg:rgba(45,224,172,.09); --eyebrow-borda:rgba(45,224,172,.24);
@@ -570,7 +572,7 @@
   @media (min-width:561px){.familia figcaption{margin-top:-1.2rem}}
 
   /* Footer */
-  footer{border-top:1px solid var(--line);padding:5.6rem 0 4rem;background:var(--surface-alt)}
+  footer{border-top:1px solid var(--line);padding:5.6rem 0 4rem;background:var(--bg)}
   .foot-grid{display:flex;justify-content:space-between;gap:4rem;flex-wrap:wrap;margin-bottom:4rem}
   .foot-brand{max-width:30rem}
   .foot-brand .brand{margin-bottom:1.4rem}
@@ -775,3 +777,18 @@
     .palco3d .laco-balao{left:2%;width:30%;top:28%;transform:translateX(-1.2rem)}
     .palco3d.balao.confira.ultima .laco-balao,.palco3d.parado .laco-balao{opacity:1;transform:none}
   }
+
+/* FAIXAS DE COR (30/11/2026). A mesma regra da home (inicio.css): as seções alternam o fundo e a
+   faixa verde clara, e a verde cheia aparece UMA vez, no convite do fim. Nela o botão inverte
+   (escuro sobre o verde) para não sumir no fundo da mesma cor. */
+.faixa{background:var(--faixa)}
+.page-top.faixa{border-bottom:0}
+.faixa .faq details{background:var(--superficie)}
+.faixa-final{background:var(--faixa-forte);color:var(--on-green)}
+.faixa-final .help-contact{background:transparent;border:0;padding:0 1rem}
+.faixa-final .help-contact h3{font-family:var(--font-titulo);font-size:clamp(2.6rem,4.4vw,3.6rem);line-height:1.15;text-wrap:balance}
+.faixa-final .help-contact p{color:var(--on-green);font-size:1.7rem}
+.faixa-final .help-contact p a{color:var(--on-green);text-decoration:underline;text-underline-offset:.2em}
+.faixa-final .help-contact p:last-child{margin:2.2rem 0 0;font-size:1.5rem}
+.faixa-final .btn-primary{background:var(--on-green);color:#fff}
+.faixa-final :focus-visible{outline:.2rem solid var(--on-green);outline-offset:.3rem}
