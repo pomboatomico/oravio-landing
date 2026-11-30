@@ -21,19 +21,23 @@
       cliente: 'Carla Mendes',
       balao: 'Oi! Quanto fica a revisão do Onix? Óleo, pastilha da frente e amortecedor.',
       frase: 'Orçamento pra Carla Mendes. Troca de óleo com filtro, pastilha de freio da frente e amortecedores da frente.',
-      itens: [[1, 'Troca de óleo 5W30 + filtro', 28990], [1, 'Pastilha de freio dianteira (par)', 34000], [1, 'Amortecedores dianteiros (par)', 129000]]
+      itens: [[1, 'Troca de óleo 5W30 + filtro', 28990], [1, 'Pastilha de freio dianteira (par)', 34000], [1, 'Amortecedores dianteiros (par)', 129000]],
+      // o bilhete do herói: o mesmo pedido anotado às pressas (1ª linha = título, última = a dúvida)
+      bilhete: ['Onix da Carla', 'óleo + filtro ...... 290?', 'pastilha frente <s>340</s> 360??', 'amortecedor — ver preço', 'total = ??? ligar pra ela']
     },
     salao: {
       cliente: 'Júlia Prado',
       balao: 'Oi! Quanto fica progressiva com corte e hidratação?',
       frase: 'Orçamento pra Júlia Prado. Progressiva, corte e hidratação.',
-      itens: [[1, 'Progressiva (cabelo médio)', 18000], [1, 'Corte feminino', 7000], [1, 'Hidratação', 6000]]
+      itens: [[1, 'Progressiva (cabelo médio)', 18000], [1, 'Corte feminino', 7000], [1, 'Hidratação', 6000]],
+      bilhete: ['Júlia — sábado?', 'progressiva médio ...... 180?', 'corte <s>60</s> 70??', 'hidratação — ver se tem', 'total = ??? responder ela']
     },
     eletrica: {
       cliente: 'Renato Dias',
       balao: 'Boa tarde! Quanto fica trocar 6 tomadas e instalar 2 ventiladores de teto?',
       frase: 'Orçamento pro Renato Dias. Trocar seis tomadas, instalar dois ventiladores de teto e um disjuntor novo.',
-      itens: [[6, 'Troca de tomada', 3500], [2, 'Instalação de ventilador de teto', 12000], [1, 'Troca de disjuntor', 9000]]
+      itens: [[6, 'Troca de tomada', 3500], [2, 'Instalação de ventilador de teto', 12000], [1, 'Troca de disjuntor', 9000]],
+      bilhete: ['Casa do Renato', '6 tomadas x 35 ...... 210?', 'ventilador <s>100</s> 120 cada??', 'disjuntor — ver na loja', 'total = ??? ligar pra ele']
     }
   };
 
@@ -47,6 +51,7 @@
     var balao = document.getElementById('demo-balao');
     var frase = document.getElementById('demo-frase');
     var nomes = demo.querySelectorAll('[data-cliente]'); // na notificação e na folha
+    var bilhete = demo.querySelector('.bilhete'); // acompanha o ramo
     var inicial = demo.querySelector('[data-inicial]');
     var lista = document.getElementById('demo-itens');
     var total = document.getElementById('demo-total');
@@ -77,6 +82,10 @@
       balao.textContent = ex.balao;
       nomes.forEach(function (el) { el.textContent = ex.cliente; });
       if (inicial) inicial.textContent = ex.cliente.charAt(0);
+      if (bilhete) bilhete.innerHTML = ex.bilhete.map(function (l, i, ls) {
+        var classe = i === 0 ? ' class="bilhete-titulo"' : i === ls.length - 1 ? ' class="bilhete-duvida"' : '';
+        return '<p' + classe + '>' + l + '</p>'; // textos fixos deste arquivo, nada vem de fora
+      }).join('');
       frase.textContent = '';
       lista.textContent = '';
       total.textContent = brl(0);
