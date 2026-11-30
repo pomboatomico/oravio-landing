@@ -35,17 +35,18 @@
      usa o --color-mint-text do app (#0b7d5c). Cor de texto verde NUNCA usa --green. */
   :root{
     color-scheme:light;
-    --bg:#ffffff; --surface:#f6f8f7; --surface-alt:#f6f8f7; --superficie:#ffffff;
-    --line:#dde4e0; --line-suave:rgba(19,36,32,.08); --line-forte:#b4c0ba; --trilho:#c9d2cd;
-    --green:#18b98a; --green-text:#0b7d5c; --brand:#18b98a; --green-fill:#e6f7f1; --on-green:#132420;
+    /* Base creme (30/11/2026), igual ao inicio.css: o verde da marca não muda. */
+    --bg:#fbf8f2; --surface:#f4efe6; --surface-alt:#f4efe6; --superficie:#fffdf9;
+    --line:#e4ddd0; --line-suave:rgba(60,48,30,.09); --line-forte:#b4c0ba; --trilho:#c9d2cd;
+    --green:#18b98a; --green-text:#0a7656; --brand:#18b98a; --green-fill:#e6f7f1; --on-green:#132420;
     --glow:#9fe3c8;
-    --text:#132420; --muted:#5f6e66;
-    --faixa:#e8f6f0; --faixa-forte:#18b98a;
+    --text:#1e2620; --muted:#636459;
+    --faixa:#e9f3e7; --faixa-forte:#18b98a;
     --amber:#965d00; --amber-lavado:#fdf1de; --amber-borda:rgba(232,147,15,.45);
     --eyebrow-bg:#e6f7f1; --eyebrow-borda:rgba(24,185,138,.38);
     --anel:rgba(24,185,138,.2);
     --grade:rgba(19,36,32,.05);
-    --nav-fundo:rgba(255,255,255,.84);
+    --nav-fundo:rgba(251,248,242,.86);
     --app-bg:#e9edeb;
     --radius:1.6rem; --radius-lg:2.2rem; --maxw:115rem;
     --shadow:0 4rem 9rem -3rem rgba(19,36,32,.34);
@@ -102,17 +103,17 @@
   @media (prefers-color-scheme:dark){
     :root{
       color-scheme:dark;
-      --bg:#0b100e; --surface:#1a2420; --surface-alt:#121a16; --superficie:#1e2824;
-      --line:#2d3d37; --line-suave:rgba(45,61,55,.6); --line-forte:#3d514a; --trilho:#3d514a;
+      --bg:#12110e; --surface:#211e19; --surface-alt:#181612; --superficie:#24211c;
+      --line:#3a352d; --line-suave:rgba(58,53,45,.6); --line-forte:#3d514a; --trilho:#3d514a;
       --green:#2de0ac; --green-text:#2de0ac; --green-fill:#0f3629;
       --glow:#134335;
-      --faixa:#0d2a21; --faixa-forte:#2de0ac;
-      --text:#eef3f0; --muted:#9fb0a8;
+      --faixa:#15291e; --faixa-forte:#2de0ac;
+      --text:#f2efe8; --muted:#b0aa9c;
       --amber:#f4b24a; --amber-lavado:rgba(244,178,74,.12); --amber-borda:rgba(244,178,74,.35);
       --eyebrow-bg:rgba(45,224,172,.09); --eyebrow-borda:rgba(45,224,172,.24);
       --anel:rgba(45,224,172,.12);
       --grade:rgba(120,150,140,.06);
-      --nav-fundo:rgba(11,16,14,.82);
+      --nav-fundo:rgba(18,17,14,.82);
       --app-bg:#0b100e;
       --shadow:0 4rem 9rem -3rem rgba(0,0,0,.75);
       --shadow-sm:0 1.8rem 4rem -1.8rem rgba(0,0,0,.55);
@@ -792,3 +793,6 @@
 .faixa-final .help-contact p:last-child{margin:2.2rem 0 0;font-size:1.5rem}
 .faixa-final .btn-primary{background:var(--on-green);color:#fff}
 .faixa-final :focus-visible{outline:.2rem solid var(--on-green);outline-offset:.3rem}
+/* O exemplo de aceite imita a tela que o cliente vê no app, que não é creme: lá ficam as cores do app. */
+.ex-pagina{--bg:#ffffff;--surface:#f6f8f7;--surface-alt:#f6f8f7;--superficie:#ffffff;--line:#dde4e0;--line-suave:rgba(19,36,32,.08);--text:#132420;--muted:#5f6e66;--green-text:#0b7d5c;--nav-fundo:rgba(255,255,255,.84)}
+@media (prefers-color-scheme:dark){.ex-pagina{--bg:#0b100e;--surface:#1a2420;--surface-alt:#121a16;--superficie:#1e2824;--line:#2d3d37;--line-suave:rgba(45,61,55,.6);--text:#eef3f0;--muted:#9fb0a8;--green-text:#2de0ac;--nav-fundo:rgba(11,16,14,.82)}}
