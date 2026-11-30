@@ -49,7 +49,8 @@
   --btn-sombra-baixa:0 1px 1px rgba(11,61,46,.2),0 .2rem .5rem -.2rem rgba(11,95,70,.3);
   --dica-fundo:#132420; --dica-texto:#ffffff;
   /* o bilhete do herói: papel claro nos dois temas, como um papel de verdade sobre a mesa */
-  --papel:#fffaf0; --tinta:#29386b; --tinta-erro:#b4442f; --pauta:rgba(41,56,107,.13);
+  --papel:#fffaf0; --tinta:#29386b; --tinta-erro:#b4442f;
+  --postit-amarelo:#fff0a0; --postit-rosa:#ffd3df; --postit-azul:#d6e9ff; --pauta:rgba(41,56,107,.13);
   --papel-sombra-mesa:0 .1rem .2rem rgba(60,40,20,.12),0 1.4rem 2.6rem -1.2rem rgba(60,40,20,.38);
 }
 @media (prefers-color-scheme:dark){
@@ -70,6 +71,7 @@
     --btn-sombra-baixa:0 1px 1px rgba(0,0,0,.45),0 .2rem .5rem -.2rem rgba(0,0,0,.5);
     --dica-fundo:#eef3f0; --dica-texto:#0b100e;
     --papel:#ece3d0; --tinta:#25325f;
+    --postit-amarelo:#e8da8e; --postit-rosa:#e6c0cb; --postit-azul:#c3d5ea;
     --papel-sombra-mesa:0 .1rem .2rem rgba(0,0,0,.4),0 1.4rem 2.6rem -1.2rem rgba(0,0,0,.7);
   }
 }
@@ -395,4 +397,26 @@ html:not(.js) .fim{display:block}
   /* a ponta da seta encosta na borda do aparelho na altura do meio da folha do orçamento */
   .vira{position:absolute;right:calc(100% + .9rem);top:39rem;margin:0;align-items:flex-end}
   .vira svg{transform:none}
+}
+
+/* A mesa de trabalho (30/11/2026): lápis e post-its de lembrete nas bordas das seções, a bagunça do
+   dia a dia em volta do conteúdo organizado. Nunca em cima de texto ou botão; no celular, menores e
+   saindo pela beirada da tela. Regras em docs/landing.md, "Mesa de trabalho". */
+.lapis{position:absolute;z-index:1;width:16rem;height:1.7rem;right:1rem;top:-2.6rem;rotate:-4deg;filter:drop-shadow(0 .5rem .5rem rgba(60,40,20,.28))}
+.mesa{overflow-x:clip}
+.mesa .wrap{position:relative}
+.postit{position:absolute;z-index:0;right:-1.4rem;top:-8.6rem;width:max-content;min-width:13rem;padding:1.4rem 1.4rem 1.2rem;color:var(--tinta);font-family:'Caveat',cursive;font-weight:600;font-size:1.9rem;line-height:1.1;rotate:5deg;box-shadow:var(--papel-sombra-mesa);background-image:linear-gradient(rgba(0,0,0,.05) 0 1.2rem,transparent 1.2rem)}
+.mesa .postit p{margin:0;max-width:none;font-size:inherit;color:inherit;white-space:nowrap}
+.postit p:nth-child(3){display:none}
+.postit s{text-decoration-thickness:.2rem}
+.postit-amarelo{background-color:var(--postit-amarelo)}
+.postit-rosa{background-color:var(--postit-rosa);rotate:-4deg}
+.postit-azul{background-color:var(--postit-azul);rotate:3deg}
+/* post-it solto só com folga ao lado do texto; abaixo de 1200 px, menor e acima do título */
+@media (max-width:1199px){.mesa{padding-top:10rem}}
+@media (min-width:1200px){
+  .lapis{right:auto;left:-26rem;top:64.5rem;rotate:-8deg}
+  .postit{top:-1.2rem;right:6rem;min-width:17rem;padding:2rem 2rem 1.8rem;font-size:2.4rem}
+  .postit p:nth-child(3){display:block}
+  #duvidas .postit{top:10rem;right:4rem}
 }

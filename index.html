@@ -114,6 +114,7 @@
           <p>amortecedor — ver preço</p>
           <p class="bilhete-duvida">total = ??? ligar pra ela</p>
         </div>
+        <svg class="lapis" viewBox="0 0 200 20" aria-hidden="true"><rect x="0" y="1" width="16" height="18" rx="4" fill="#ef9cb0"/><rect x="14" y="0" width="13" height="20" fill="#c5cac6"/><path d="M17 0v20M21 0v20M25 0v20" stroke="#9aa19d" stroke-width="1"/><rect x="27" y="0" width="134" height="20" fill="#f3c432"/><rect x="27" y="7" width="134" height="6" fill="#e2ae1e"/><polygon points="161,0 187,10 161,20" fill="#ecc994"/><polygon points="179,6.9 193,10 179,13.1" fill="#3b3b3b"/></svg>
         <p class="vira" aria-hidden="true"><span>vira isso</span><svg viewBox="0 0 60 40"><path d="M4 36 C 8 16, 26 6, 54 10 M 54 10 l-9 -5 M 54 10 l-8 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></p>
 
         <h2 class="demo-titulo" id="demo-titulo">Experimente aqui, sem criar conta</h2>
@@ -175,8 +176,10 @@
   </section>
 
   <!-- 2. COMO FUNCIONA: quatro passos, um argumento em cada, com telas reais do app. -->
-  <section class="secao secao-alt" id="passos">
+  <section class="secao secao-alt mesa" id="passos">
     <div class="wrap">
+      <!-- objetos da mesa (30/11/2026): enfeite, ver docs/landing.md, "Mesa de trabalho" -->
+      <div class="postit postit-amarelo" aria-hidden="true"><p>ligar Carla 14h</p><p>Júlia sáb. 9h</p><p>comprar filtro</p></div>
       <div class="secao-cabeca">
         <h2>Do pedido ao “aceito”, em quatro passos</h2>
         <p>Para qualquer negócio que trabalha com tabela de preços.</p>
@@ -224,8 +227,9 @@
        (A linha do tempo "hoje, 8º dia, depois" saiu no mesmo dia: repetia a frase e pesava a leitura.)
        Os números repetem PLANO_GRATIS e SO_NOS_PAGOS da vitrine do app (oravio:
        src/components/secao-plano.tsx) e a planos.html. Mudou lá, muda aqui no mesmo dia. -->
-  <section class="secao" id="gratis">
+  <section class="secao mesa" id="gratis">
     <div class="wrap">
+      <div class="postit postit-rosa" aria-hidden="true"><p>cobrar o Renato!!</p><p>(de novo)</p></div>
       <div class="secao-cabeca">
         <h2>Dá para usar sem pagar nada</h2>
         <p>A conta nasce sem cartão, com 7 dias de tudo liberado. Depois, passa sozinha para o Grátis: nada é cobrado e nada é apagado.</p>
@@ -263,8 +267,9 @@
   </section>
 
   <!-- 4. DÚVIDAS: só o que trava o cadastro. As outras ficam na Ajuda. -->
-  <section class="secao secao-alt" id="duvidas">
+  <section class="secao secao-alt mesa" id="duvidas">
     <div class="wrap">
+      <div class="postit postit-azul" aria-hidden="true"><p>e se faltar</p><p>internet??</p></div>
       <div class="secao-cabeca"><h2>Dúvidas comuns</h2></div>
       <div class="duvidas">
         <details>
@@ -300,8 +305,9 @@
   </section>
 
   <!-- 5. O CONVITE FINAL. -->
-  <section class="secao final" id="final">
+  <section class="secao final mesa" id="final">
     <div class="wrap">
+      <div class="postit postit-amarelo" aria-hidden="true"><p><s>mandar orçamento</s></p><p>feito na hora :)</p></div>
       <h2>Seu próximo orçamento pode sair antes de o cliente ir embora</h2>
       <p>Crie a conta e mande o primeiro hoje. Sem cartão.</p>
       <div class="final-acoes">
